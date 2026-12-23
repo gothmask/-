@@ -1,0 +1,681 @@
+/* ================================
+   GOTH MASK
+   CYBER NOIR DESIGN
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090909;
+    color: rgb(0, 0, 0);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* BACKGROUND */
+
+.page {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-image: url("assets/img.fundo.jpeg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+.background-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.18),
+        rgba(0, 0, 0, 0.12) 40%,
+        rgba(0, 0, 0, 0.58)
+    );
+
+    pointer-events: none;
+}
+
+/* HEADER */
+
+.header {
+    position: relative;
+    z-index: 1;
+
+    text-align: center;
+    padding: 30px 15px 0;
+}
+
+/* LOGO — CYBER HACKER */
+
+.logo {
+    position: relative;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(38px, 7vw, 70px);
+    font-weight: 800;
+    font-style: normal;
+    letter-spacing: 5px;
+
+    color: #000000;
+
+    text-shadow:
+        0 0 5px rgba(255,255,255,0.5),
+        0 0 15px rgba(76, 75, 75, 0.25),
+       
+
+    animation: appear 1s ease;
+}
+
+.logo::after {
+    content: attr(data-text);
+
+    position: absolute;
+    inset: 0;
+
+    font-family: 'Orbitron', sans-serif;
+
+    color: #00ff88;
+    opacity: 0;
+
+    clip-path: inset(45% 0 40% 0);
+
+    animation: logoGlitch 5s infinite;
+}
+
+@keyframes logoGlitch {
+    0%, 90%, 100% {
+        opacity: 0;
+        transform: translate(0);
+    }
+
+    92% {
+        opacity: 0.8;
+        transform: translate(4px, -2px);
+    }
+
+    94% {
+        opacity: 0.6;
+        transform: translate(-4px, 2px);
+    }
+
+    96% {
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PHRASE */
+
+.phrase {
+    margin-top: 5px;
+
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.3;
+
+    text-shadow: 0 0 15px rgba(109, 109, 109, 0.9);
+}
+
+/* SOCIAL ICONS */
+
+.socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+
+    margin-top: 13px;
+}
+
+.socials a {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: rgb(0, 0, 0);
+
+    transition:
+        transform 0.25s,
+        color 0.25s;
+}
+
+.socials svg {
+    width: 27px;
+    height: 27px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.socials svg .fill {
+    fill: currentColor;
+    stroke: none;
+}
+
+.socials a:hover {
+    color: #00ff88;
+    transform: translateY(-5px);
+}
+
+.socials a:focus-visible,
+.footer a:focus-visible,
+.chess-access:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 5px;
+}
+
+/* CENTER */
+
+.center-content {
+    position: relative;
+    z-index: 1;
+
+    width: min(90%, 900px);
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+    padding: 40px 0;
+}
+
+/* IDENTITY */
+
+.identity {
+    transform: translateX(400px);
+}
+
+.identity h2 {
+    font-size: clamp(19px, 3vw, 27px);
+    font-weight: 800;
+
+    text-shadow: none;
+}
+
+
+.identity h2 span {
+    color: #00ff88;
+}
+
+.identity p {
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    text-shadow: none;
+}
+
+.line {
+    display: none;
+}
+
+/* CHESS ACCESS */
+
+.chess-access {
+    width: 145px;
+    height: 145px;
+
+    border: 3px solid white;
+    padding: 6px;
+
+    background: #fff;
+    cursor: pointer;
+
+    box-shadow:
+        0 0 0 2px #000,
+        0 0 15px rgba(0,0,0,0.6);
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+
+    transform: translateY(35px);
+}
+
+.chess-access:hover {
+    transform: translateY(35px) scale(1.06);
+
+    box-shadow:
+        0 0 0 2px #fff,
+        0 0 25px rgba(0,255,136,0.5);
+}
+
+.mini-board {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: white;
+
+    background-image:
+        conic-gradient(
+            #080808 25%,
+            white 0 50%,
+            #080808 0 75%,
+            white 0
+        );
+
+    background-size: 25% 25%;
+}
+
+.chess-label {
+    display: block;
+
+    margin-top: 20px;
+
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+
+    text-shadow:
+        0 2px 5px rgba(0,0,0,0.95),
+        0 0 12px rgba(0,0,0,0.9);
+}
+
+/* FOOTER */
+
+.footer {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+    flex-wrap: wrap;
+
+    padding: 20px 15px 25px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    text-shadow: 0 2px 8px #000;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+
+    transition: color 0.2s;
+}
+
+.footer a:hover {
+    color: #00ff88;
+}
+
+.footer span {
+    color: #ccc;
+}
+
+/* ================================
+   CHESS MODAL
+================================ */
+
+.chess-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+
+    background: rgba(0,0,0,0.88);
+
+    overflow-y: auto;
+}
+
+.chess-modal.open {
+    display: flex;
+}
+
+.chess-window {
+    width: min(100%, 460px);
+    max-height: 95vh;
+    overflow-y: auto;
+
+    background: #101010;
+    border: 1px solid #444;
+
+    padding: 20px;
+
+    box-shadow: 0 0 35px rgba(0,255,136,0.12);
+}
+
+.chess-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+}
+
+.chess-status {
+    color: #00ff88;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.chess-header h2 {
+    font-size: 24px;
+    margin-top: 5px;
+    letter-spacing: 3px;
+}
+
+.close-chess {
+    border: none;
+    background: none;
+
+    color: white;
+    font-size: 35px;
+
+    cursor: pointer;
+}
+
+.game-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 25px 5px;
+}
+
+.game-options p {
+    color: #00ff88;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.game-options label {
+    font-size: 13px;
+    color: #bbb;
+}
+
+.game-options select {
+    padding: 12px;
+
+    background: #1a1a1a;
+    border: 1px solid #444;
+
+    color: white;
+    font-size: 14px;
+}
+
+.game-button {
+    padding: 13px;
+
+    background: #00ff88;
+    color: #050505;
+
+    border: none;
+
+    font-weight: bold;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.game-button:hover {
+    background: white;
+}
+
+.secondary-button {
+    background: transparent;
+    border: 1px solid #555;
+    color: white;
+}
+
+/* GAME AREA */
+
+.game-area {
+    padding-top: 15px;
+}
+
+.game-area[hidden] {
+    display: none;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+#turnInfo {
+    color: #00ff88;
+}
+
+#gameStatus {
+    color: #aaa;
+    text-align: right;
+}
+
+/* BOARD */
+
+.chess-board {
+    display: grid;
+
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+
+    width: min(100%, 400px);
+    aspect-ratio: 1 / 1;
+
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.square {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    border: none;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: clamp(23px, 7vw, 42px);
+
+    cursor: pointer;
+}
+
+.light {
+    background: #e6dfc9;
+    color: #111;
+}
+
+.dark {
+    background: #67856e;
+    color: #111;
+}
+
+.square.selected {
+    background: #d6d44c;
+}
+
+.square.legal::after {
+    content: "";
+
+    position: absolute;
+
+    width: 25%;
+    height: 25%;
+
+    border-radius: 50%;
+    background: rgba(0,0,0,0.28);
+}
+
+.square.capture::after {
+    content: "";
+
+    position: absolute;
+    inset: 3px;
+
+    border: 4px solid rgba(180,30,30,0.65);
+    border-radius: 50%;
+}
+
+.square.last-move {
+    box-shadow: inset 0 0 0 3px rgba(255,255,0,0.55);
+}
+
+.square:focus-visible {
+    outline: 3px solid #00ff88;
+    outline-offset: -3px;
+    z-index: 2;
+}
+
+.game-message {
+    text-align: center;
+
+    color: #bbb;
+    font-size: 12px;
+
+    margin: 15px 0;
+    min-height: 20px;
+}
+
+.game-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.chess-footer {
+    text-align: center;
+
+    color: #555;
+    font-size: 9px;
+
+    margin-top: 20px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .page {
+        min-height: 100svh;
+    }
+
+    .header {
+        padding-top: 45px;
+    }
+
+    .logo {
+        letter-spacing: 3px;
+    }
+
+    .phrase {
+        font-size: 16px;
+    }
+
+    .socials {
+        gap: 20px;
+    }
+
+    .center-content {
+        flex-direction: column;
+        justify-content: center;
+        gap: 35px;
+    }
+
+    .identity {
+        transform: none;
+    }
+
+    .chess-access {
+        width: 125px;
+        height: 125px;
+        transform: translateY(20px);
+    }
+
+    .chess-access:hover {
+        transform: translateY(20px) scale(1.06);
+    }
+
+    .footer {
+        font-size: 12px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+.site-logo {
+    width: 520px;
+    max-width: 100%;
+    height: 150px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+    /* */
+    mix-blend-mode: multiply;
+}
